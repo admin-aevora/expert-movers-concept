@@ -48,10 +48,10 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 text-white/70 text-sm mb-6"
+            className="inline-flex items-center gap-2 text-white/60 text-sm mb-6"
           >
-            <span>{trustStats.yearsExperience}+ years</span>
-            <span className="w-1 h-1 bg-white/40 rounded-full" />
+            <span>{trustStats.yearsExperience} years experience</span>
+            <span className="w-1 h-1 bg-white/30 rounded-full" />
             <span>{trustStats.customersServed} moves completed</span>
           </motion.div>
 
@@ -60,10 +60,11 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-white mb-6 leading-[1.1] tracking-tight"
+            className="mb-6 leading-[1.1] tracking-tight"
             style={{ fontSize: 'clamp(2.25rem, 5vw, 4rem)' }}
           >
-            Professional Movers<br />
+            <span className="text-white">Professional Movers</span>
+            <br />
             <span className="text-[var(--color-orange)]">Across the UAE</span>
           </motion.h1>
 
