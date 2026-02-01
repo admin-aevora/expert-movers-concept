@@ -24,128 +24,69 @@ export default function FinalCTA({ onOpenQuoteModal }: FinalCTAProps) {
   };
 
   return (
-    <section id="contact" className="section-navy py-20 md:py-28 relative overflow-hidden">
-      {/* Background accent */}
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[var(--color-orange)]/10 to-transparent" />
-      <div className="absolute bottom-0 left-0 w-1/3 h-1/2 bg-gradient-to-tr from-black/20 to-transparent" />
-      
-      <div className="container relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* Left - CTA Content */}
+    <section id="contact" className="section-navy py-16 md:py-20">
+      <div className="container">
+        <div className="max-w-2xl mx-auto text-center">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="tech-line w-24 mb-6" />
-            <h2 className="text-white text-3xl md:text-4xl font-bold mb-6">
-              Ready to Move<br />
-              <span className="text-[var(--color-orange)]">Without Stress?</span>
+            <h2 className="text-white text-2xl md:text-3xl font-semibold mb-4">
+              Ready to Move?
             </h2>
-            <p className="text-white/80 text-lg mb-8 max-w-md">
-              Get in touch with our team for a free quote or to schedule your move. 
-              We&apos;re here to help 24/7.
+            <p className="text-white/70 text-base mb-8">
+              Get a free quote today. We&apos;re here to help 24/7.
             </p>
             
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row justify-center gap-4 mb-10">
               <button
                 onClick={handleQuoteClick}
-                className="btn btn-primary btn-lg"
+                className="btn btn-primary"
               >
-                Start Your Move
+                Get Free Quote
               </button>
               <a
                 href={getSimpleWhatsAppLink()}
                 onClick={handleWhatsAppClick}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-outline-light btn-lg"
+                className="btn btn-outline-light"
               >
-                <FaWhatsapp className="text-xl" />
+                <FaWhatsapp className="text-lg" />
                 WhatsApp Us
               </a>
             </div>
-          </motion.div>
 
-          {/* Right - Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-6"
-          >
-            {/* Phone */}
-            <a
-              href={contactInfo.phone.link}
-              onClick={handlePhoneClick}
-              className="group flex items-start gap-4 p-5 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
-            >
-              <div className="w-12 h-12 flex items-center justify-center bg-[var(--color-orange)] text-white flex-shrink-0">
-                <FaPhone className="text-lg" />
-              </div>
-              <div>
-                <p className="text-white/60 text-sm mb-1">Call Us</p>
-                <p className="text-white font-semibold">
-                  {contactInfo.phone.display}
-                </p>
-              </div>
-            </a>
-
-            {/* WhatsApp */}
-            <a
-              href={getSimpleWhatsAppLink()}
-              onClick={handleWhatsAppClick}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-start gap-4 p-5 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
-            >
-              <div className="w-12 h-12 flex items-center justify-center bg-[var(--color-whatsapp)] text-white flex-shrink-0">
-                <FaWhatsapp className="text-lg" />
-              </div>
-              <div>
-                <p className="text-white/60 text-sm mb-1">WhatsApp</p>
-                <p className="text-white font-semibold">
-                  {contactInfo.whatsapp.display}
-                </p>
-              </div>
-            </a>
-
-            {/* Email */}
-            <a
-              href={contactInfo.email.link}
-              className="group flex items-start gap-4 p-5 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
-            >
-              <div className="w-12 h-12 flex items-center justify-center bg-[var(--color-orange)] text-white flex-shrink-0">
-                <FaEnvelope className="text-lg" />
-              </div>
-              <div>
-                <p className="text-white/60 text-sm mb-1">Email</p>
-                <p className="text-white font-semibold text-sm">
-                  {contactInfo.email.address}
-                </p>
-              </div>
-            </a>
-
-            {/* Address */}
-            <a
-              href={contactInfo.maps.directionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-start gap-4 p-5 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
-            >
-              <div className="w-12 h-12 flex items-center justify-center bg-[var(--color-orange)] text-white flex-shrink-0">
-                <FaMapMarkerAlt className="text-lg" />
-              </div>
-              <div>
-                <p className="text-white/60 text-sm mb-1">Visit Us</p>
-                <p className="text-white font-semibold text-sm">
-                  {contactInfo.address.area}, {contactInfo.address.city}
-                </p>
-              </div>
-            </a>
+            {/* Contact Info */}
+            <div className="flex flex-wrap justify-center gap-6 text-sm">
+              <a
+                href={contactInfo.phone.link}
+                onClick={handlePhoneClick}
+                className="flex items-center gap-2 text-white/70 hover:text-white transition-colors"
+              >
+                <FaPhone className="text-xs" />
+                <span>{contactInfo.phone.display}</span>
+              </a>
+              <a
+                href={contactInfo.email.link}
+                className="flex items-center gap-2 text-white/70 hover:text-white transition-colors"
+              >
+                <FaEnvelope className="text-xs" />
+                <span>{contactInfo.email.address}</span>
+              </a>
+              <a
+                href={contactInfo.maps.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-white/70 hover:text-white transition-colors"
+              >
+                <FaMapMarkerAlt className="text-xs" />
+                <span>{contactInfo.address.area}, {contactInfo.address.city}</span>
+              </a>
+            </div>
           </motion.div>
         </div>
       </div>

@@ -34,19 +34,18 @@ export default function WhyChooseUs({ onOpenQuoteModal }: WhyChooseUsProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-14"
         >
-          <h2 className="mb-5 tracking-tight text-[var(--color-navy)]">
-            Why Customers <span className="text-[var(--color-orange)]">Trust</span> Expert Mover
+          <h2 className="mb-4 text-[var(--color-navy)]">
+            Why Choose Us
           </h2>
-          <p className="text-[var(--color-gray)] text-lg max-w-2xl mx-auto leading-relaxed">
-            14+ years of reliable service. We&apos;ve built our reputation on professionalism, 
-            transparency, and results.
+          <p className="text-[var(--color-gray)] text-base max-w-xl mx-auto">
+            14+ years of trusted service across the UAE.
           </p>
         </motion.div>
 
         {/* Trust Points Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {whyChooseUs.map((item, index) => {
             const Icon = iconMap[item.id] || FaShieldAlt;
             return (
@@ -55,22 +54,18 @@ export default function WhyChooseUs({ onOpenQuoteModal }: WhyChooseUsProps) {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="light-card p-7 group"
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+                className="text-center"
               >
-                <div className="flex items-start gap-5">
-                  <div className="w-14 h-14 flex items-center justify-center bg-[var(--color-orange)] text-white flex-shrink-0 group-hover:bg-[var(--color-navy)] transition-colors">
-                    <Icon className="text-2xl" />
-                  </div>
-                  <div>
-                    <h4 className="text-lg font-bold mb-3 text-[var(--color-navy)] tracking-tight">
-                      {item.title}
-                    </h4>
-                    <p className="text-[var(--color-gray)] text-base leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
+                <div className="w-12 h-12 flex items-center justify-center bg-[var(--color-orange)]/10 text-[var(--color-orange)] rounded-lg mx-auto mb-4">
+                  <Icon className="text-xl" />
                 </div>
+                <h4 className="text-base font-semibold mb-2 text-[var(--color-navy)]">
+                  {item.title}
+                </h4>
+                <p className="text-[var(--color-gray)] text-sm leading-relaxed">
+                  {item.description}
+                </p>
               </motion.div>
             );
           })}
@@ -82,9 +77,9 @@ export default function WhyChooseUs({ onOpenQuoteModal }: WhyChooseUsProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-center"
+          className="text-center mt-14"
         >
-          <button onClick={handleQuoteClick} className="btn btn-primary btn-lg">
+          <button onClick={handleQuoteClick} className="btn btn-primary">
             Get a Free Quote
           </button>
         </motion.div>

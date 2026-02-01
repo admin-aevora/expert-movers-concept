@@ -12,56 +12,40 @@ export default function Coverage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          className="text-center mb-12"
         >
           <h2 className="text-[var(--color-navy)] mb-4">
-            UAE <span className="text-[var(--color-orange)]">Coverage</span> Map
+            Coverage Area
           </h2>
-          <p className="text-[var(--color-gray)] text-lg max-w-3xl mx-auto">
-            We operate across all Emirates with dedicated crews for residential, corporate, and specialty moves.
+          <p className="text-[var(--color-gray)] text-base max-w-xl mx-auto">
+            Serving all Emirates with dedicated teams.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="light-card p-6">
-            <h3 className="text-[var(--color-navy)] font-bold text-lg mb-4">Emirates Covered</h3>
-            <ul className="space-y-2 text-[var(--color-gray)] text-sm">
-              {coverageRegions.map((region) => (
-                <li key={region} className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-[var(--color-orange)]" />
-                  {region}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="light-card p-6">
-            <h3 className="text-[var(--color-navy)] font-bold text-lg mb-4">Key Areas in Dubai</h3>
-            <ul className="grid grid-cols-2 gap-2 text-[var(--color-gray)] text-sm">
-              {coverageAreas.map((area) => (
-                <li key={area} className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-[var(--color-orange)]" />
-                  {area}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="light-card p-6">
-            <h3 className="text-[var(--color-navy)] font-bold text-lg mb-4">Specialty Routes</h3>
-            <ul className="space-y-3 text-[var(--color-gray)] text-sm">
-              {specialtyRoutes.map((route) => (
-                <li key={route} className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-[var(--color-orange)]" />
-                  {route}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 text-[var(--color-gray-light)] text-xs">
-              Dedicated customs & freight support for international shipments.
-            </div>
-          </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 text-center">
+          {coverageRegions.map((region, index) => (
+            <motion.div
+              key={region}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: index * 0.05 }}
+              className="light-card py-4 px-3"
+            >
+              <span className="text-[var(--color-navy)] font-medium text-sm">{region}</span>
+            </motion.div>
+          ))}
         </div>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="text-center text-[var(--color-gray-light)] text-xs mt-8"
+        >
+          Including all major areas: Dubai Marina, Business Bay, JLT, Palm Jumeirah, Downtown, and more.
+        </motion.p>
       </div>
     </section>
   );

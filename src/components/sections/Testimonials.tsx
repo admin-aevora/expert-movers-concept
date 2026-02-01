@@ -40,80 +40,69 @@ export default function Testimonials() {
           className="text-center mb-12"
         >
           <h2 className="mb-4 text-[var(--color-navy)]">
-            Trusted by <span className="text-[var(--color-orange)]">Thousands</span>
+            What Our Clients Say
           </h2>
-          <p className="text-[var(--color-gray)] text-lg max-w-2xl mx-auto mb-6">
-            Don&apos;t just take our word for it. Here&apos;s what our customers say about their experience.
-          </p>
-          
-          {/* Stats */}
-          <div className="inline-flex items-center gap-4 bg-[var(--color-background-alt)] border border-[var(--color-gray-muted)] px-6 py-3">
-            <div className="flex items-center gap-1">
+          <div className="flex items-center justify-center gap-2">
+            <div className="flex items-center gap-0.5">
               {[...Array(5)].map((_, i) => (
                 <FaStar key={i} className="text-[var(--color-orange)] text-sm" />
               ))}
             </div>
-            <span className="font-bold text-[var(--color-navy)]">
-              {testimonialStats.averageRating}
-            </span>
             <span className="text-[var(--color-gray)] text-sm">
-              ({testimonialStats.totalReviews}+ reviews)
+              {testimonialStats.averageRating} from {testimonialStats.totalReviews}+ reviews
             </span>
           </div>
         </motion.div>
 
         {/* Testimonials Carousel */}
-        <div className="relative">
+        <div className="relative px-8 lg:px-16">
           {/* Navigation Buttons */}
           <button
             onClick={goToPrev}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 lg:-translate-x-12 z-10 w-10 h-10 flex items-center justify-center bg-[var(--color-background-alt)] text-[var(--color-navy)] hover:bg-[var(--color-orange)] hover:text-white transition-colors border border-[var(--color-gray-muted)]"
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center text-[var(--color-gray)] hover:text-[var(--color-orange)] transition-colors"
             aria-label="Previous testimonials"
           >
-            <FaChevronLeft className="text-sm" />
+            <FaChevronLeft className="text-lg" />
           </button>
           <button
             onClick={goToNext}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 lg:translate-x-12 z-10 w-10 h-10 flex items-center justify-center bg-[var(--color-background-alt)] text-[var(--color-navy)] hover:bg-[var(--color-orange)] hover:text-white transition-colors border border-[var(--color-gray-muted)]"
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center text-[var(--color-gray)] hover:text-[var(--color-orange)] transition-colors"
             aria-label="Next testimonials"
           >
-            <FaChevronRight className="text-sm" />
+            <FaChevronRight className="text-lg" />
           </button>
 
           {/* Testimonials Grid */}
           <AnimatePresence mode="wait">
             <motion.div
               key={currentIndex}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              className="grid grid-cols-1 md:grid-cols-3 gap-6"
             >
               {currentTestimonials.map((testimonial) => (
                 <div
                   key={testimonial.id}
-                  className="testimonial-card relative"
+                  className="testimonial-card"
                 >
-                  {/* Quote icon */}
-                  <FaQuoteLeft className="absolute top-4 right-4 text-[var(--color-gray-muted)] text-2xl" />
-                  
                   {/* Rating */}
-                  <div className="flex items-center gap-1 mb-4">
+                  <div className="flex items-center gap-0.5 mb-3">
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <FaStar key={i} className="text-[var(--color-orange)] text-sm" />
+                      <FaStar key={i} className="text-[var(--color-orange)] text-xs" />
                     ))}
                   </div>
                   
                   {/* Quote */}
-                  <p className="text-[var(--color-gray)] text-sm leading-relaxed mb-6 line-clamp-4">
+                  <p className="text-[var(--color-gray)] text-sm leading-relaxed mb-4 line-clamp-4">
                     &ldquo;{testimonial.text}&rdquo;
                   </p>
                   
                   {/* Author */}
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="font-bold text-[var(--color-navy)] text-sm">
+                      <p className="font-medium text-[var(--color-navy)] text-sm">
                         {testimonial.name}
                       </p>
                       <p className="text-[var(--color-gray-light)] text-xs">
@@ -131,7 +120,7 @@ export default function Testimonials() {
         </div>
 
         {/* Pagination Dots */}
-        <div className="flex items-center justify-center gap-2 mt-8">
+        <div className="flex items-center justify-center gap-1.5 mt-8">
           {[...Array(totalPages)].map((_, i) => (
             <button
               key={i}
@@ -139,10 +128,10 @@ export default function Testimonials() {
                 setCurrentIndex(i);
                 trackTestimonialView(`page_${i}`);
               }}
-              className={`w-2 h-2 transition-all ${
+              className={`h-1.5 rounded-full transition-all ${
                 i === currentIndex
-                  ? "w-8 bg-[var(--color-orange)]"
-                  : "bg-[var(--color-gray-muted)] hover:bg-[var(--color-gray)]"
+                  ? "w-6 bg-[var(--color-orange)]"
+                  : "w-1.5 bg-[var(--color-gray-muted)] hover:bg-[var(--color-gray)]"
               }`}
               aria-label={`Go to page ${i + 1}`}
             />
